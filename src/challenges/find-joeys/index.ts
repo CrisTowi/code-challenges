@@ -8,7 +8,7 @@ export const challenge: Challenge<FindJoeysInput, FindJoeysState> = {
   meta: {
     slug: "find-joeys",
     title: "Find Joeys",
-    description: "TODO: describe this challenge in one sentence.",
+    description: "Keep only the words whose letters appear in order inside the main word, like a joey riding in its mother's pouch.",
   },
   customInputs,
   Algorithm: FindJoeys,

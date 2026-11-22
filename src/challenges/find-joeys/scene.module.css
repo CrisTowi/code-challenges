@@ -1,0 +1,484 @@
+/* Pixel-art game-show ring. Flat colors, hard edges, hard shadows.
+   The only motion is Joey's long jump to the next matching tile. */
+
+.wrap {
+  --fj-blue: #1530c8;
+  --fj-blue-dark: #0a1a7a;
+  --fj-navy: #070b2e;
+  --fj-gold: #f5c518;
+  --fj-red: #e11d2a;
+  --fj-green: #3ee07a;
+  --fj-ink: #1a1028;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 1rem 1.25rem;
+  image-rendering: pixelated;
+}
+
+/* ── header ─────────────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 640px;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px dashed rgba(245, 197, 24, 0.45);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  color: var(--fj-gold);
+  letter-spacing: 4px;
+}
+
+.purse {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--fj-blue);
+  border: 2px solid var(--fj-ink);
+  box-shadow: 3px 3px 0 var(--fj-ink);
+}
+
+.purseVal {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--fj-gold);
+  text-shadow: 2px 2px 0 var(--fj-ink);
+}
+
+/* ── stage / ring ───────────────────────────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  height: 300px;
+  overflow: hidden;
+  background: var(--fj-navy);
+  border: 3px solid var(--fj-ink);
+  box-shadow: var(--shadow);
+}
+
+/* checkered ring canvas under the tiles */
+.stage::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  background: repeating-conic-gradient(#11185a 0 25%, #0c1248 0 50%) 0 0 / 16px 16px;
+  border-top: 3px solid var(--fj-ink);
+}
+
+.post {
+  position: absolute;
+  bottom: 26px;
+  width: 8px;
+  height: 116px;
+  background: #c9ccd8;
+  border: 2px solid var(--fj-ink);
+  z-index: 1;
+}
+
+.post::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -10px;
+  width: 14px;
+  height: 12px;
+  background: var(--fj-red);
+  border: 2px solid var(--fj-ink);
+}
+
+.postL { left: 2%; }
+.postR { right: 2%; }
+.postR::before { background: var(--fj-blue); }
+
+.ropes {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: 74px;
+  height: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ropes span {
+  height: 4px;
+  box-shadow: 0 2px 0 var(--fj-ink);
+}
+
+.ropes span:nth-child(1) { background: var(--fj-red); }
+.ropes span:nth-child(2) { background: #f1f1f1; }
+.ropes span:nth-child(3) { background: var(--fj-blue); }
+
+.category,
+.final {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 1rem 0.5rem;
+  background: var(--fj-blue);
+  border: 3px solid var(--fj-ink);
+  box-shadow: 4px 4px 0 var(--fj-ink);
+  text-align: center;
+  z-index: 1;
+}
+
+.final {
+  width: min(90%, 460px);
+  box-shadow: inset 0 0 0 2px var(--fj-gold), 4px 4px 0 var(--fj-ink);
+}
+
+.categoryKicker,
+.finalKicker {
+  font-family: var(--font-display);
+  font-size: 0.42rem;
+  letter-spacing: 3px;
+  color: #c7d0ff;
+}
+
+.finalKicker {
+  color: var(--fj-gold);
+}
+
+.categoryName,
+.finalTitle {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--fj-ink);
+  word-break: break-word;
+}
+
+.finalTitle {
+  font-size: 0.75rem;
+}
+
+/* ── Joey ───────────────────────────────────────────────────────────────────── */
+
+.joey {
+  position: absolute;
+  bottom: 84px;
+  transform: translateX(-50%);
+  transition: left var(--jump-ms, 250ms) steps(8, end);
+  z-index: 3;
+  line-height: 0;
+}
+
+.joey svg {
+  display: block;
+}
+
+/* one arc per jump; height and duration come from the distance */
+.jumpArc {
+  animation: jumpArc var(--jump-ms, 250ms) steps(8, end);
+}
+
+@keyframes jumpArc {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(var(--jump-rise, -24px)); }
+  100% { transform: translateY(0); }
+}
+
+/* ── main word tiles ────────────────────────────────────────────────────────── */
+
+.tiles {
+  position: absolute;
+  left: 8%;
+  width: 84%;
+  bottom: 30px;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  gap: 4px;
+  z-index: 2;
+}
+
+.tile {
+  position: relative;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fj-blue);
+  border: 2px solid var(--fj-ink);
+  box-shadow: inset 0 0 0 2px #3552e8, 0 3px 0 var(--fj-ink);
+}
+
+.tileIdx {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: #aab6ff;
+}
+
+.tileChar {
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 3vw, 1.1rem);
+  color: var(--fj-gold);
+  text-shadow: 2px 2px 0 var(--fj-ink);
+}
+
+.tilePassed {
+  background: #141b4d;
+  box-shadow: inset 0 0 0 2px #1e2766, 0 3px 0 var(--fj-ink);
+}
+
+.tilePassed .tileChar {
+  color: #6b6f9a;
+}
+
+.tileHit {
+  background: var(--fj-gold);
+  box-shadow: inset 0 0 0 2px #ffe27a, 0 3px 0 var(--fj-ink);
+}
+
+.tileHit .tileChar {
+  color: var(--fj-blue-dark);
+  text-shadow: none;
+}
+
+.tileHit .tileIdx {
+  color: #7a5a00;
+}
+
+.tileHere {
+  outline: 3px solid #fff;
+  outline-offset: 1px;
+}
+
+.tileHits {
+  position: absolute;
+  bottom: 1px;
+  right: 3px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--fj-blue-dark);
+}
+
+/* ── clue screen ────────────────────────────────────────────────────────────── */
+
+.clue {
+  width: 100%;
+  max-width: 640px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.8rem;
+  background: var(--fj-blue);
+  border: 3px solid var(--fj-ink);
+  box-shadow: inset 0 0 0 3px #3552e8, var(--shadow);
+}
+
+.clueRight {
+  box-shadow: inset 0 0 0 3px var(--fj-green), var(--shadow);
+}
+
+.clueWrong {
+  box-shadow: inset 0 0 0 3px var(--fj-red), var(--shadow);
+}
+
+.clueKicker {
+  font-family: var(--font-display);
+  font-size: 0.42rem;
+  letter-spacing: 2px;
+  color: #c7d0ff;
+}
+
+.clueWord {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.clueChar {
+  min-width: 1.4rem;
+  padding-bottom: 0.25rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 5vw, 1.5rem);
+  color: #7d8ad8;
+  text-shadow: 3px 3px 0 var(--fj-ink);
+  border-bottom: 4px solid transparent;
+}
+
+.clueFound {
+  color: var(--fj-gold);
+}
+
+.clueCurrent {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+.clueFailed {
+  color: var(--fj-red);
+  border-bottom-color: var(--fj-red);
+}
+
+.clueNote {
+  font-family: var(--font-display);
+  font-size: 0.5rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #c7d0ff;
+}
+
+.noteGold { color: var(--fj-gold); }
+.noteGreen { color: var(--fj-green); }
+.noteRed { color: #ff8a93; }
+
+.clueIdle {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--fj-ink);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ── game board ─────────────────────────────────────────────────────────────── */
+
+.board {
+  width: 100%;
+  max-width: 640px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: var(--fj-ink);
+  border: 3px solid var(--fj-ink);
+  box-shadow: var(--shadow);
+}
+
+.cell {
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  background: var(--fj-blue);
+  box-shadow: inset 0 0 0 2px #3552e8;
+  text-align: center;
+}
+
+.cellValue {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--fj-gold);
+  text-shadow: 2px 2px 0 var(--fj-ink);
+}
+
+.cellWord {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--fj-ink);
+  word-break: break-all;
+}
+
+.cellTag {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: #c7d0ff;
+}
+
+.cellActive {
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.cellJoey {
+  background: var(--fj-blue-dark);
+  box-shadow: inset 0 0 0 3px var(--fj-gold);
+}
+
+.cellJoey .cellWord { color: var(--fj-gold); }
+.cellJoey .cellTag { color: var(--fj-green); }
+
+.cellMiss {
+  background: #161a3a;
+  box-shadow: inset 0 0 0 2px #232850;
+}
+
+.cellMiss .cellWord {
+  color: #6b6f9a;
+  text-decoration: line-through;
+  text-decoration-color: var(--fj-red);
+  text-decoration-thickness: 3px;
+}
+
+.cellMiss .cellTag { color: #ff6b76; }
+
+/* ── status ─────────────────────────────────────────────────────────────────── */
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.statusLabel {
+  font-family: var(--font-display);
+  font-size: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  color: var(--fj-ink);
+  background: var(--fj-gold);
+  border: 2px solid var(--fj-ink);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.statusText {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  word-break: break-word;
+}
+
+@media (max-width: 480px) {
+  .tile { height: 42px; }
+  .tileIdx { font-size: 0.6rem; top: 0; left: 2px; }
+  .tileHits { display: none; }
+  .joey { bottom: 76px; }
+  .joey svg { width: 72px; height: 78px; }
+  .categoryName { font-size: 0.75rem; }
+  .finalTitle { font-size: 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .joey { transition: none; }
+  .jumpArc { animation: none; }
+}

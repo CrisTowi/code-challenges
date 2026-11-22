@@ -1,0 +1,346 @@
+{
+  "snapshots": [
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "init",
+        "wordIndex": null,
+        "charIndex": null,
+        "mainIndex": null,
+        "matches": [],
+        "verdicts": [
+          null,
+          null
+        ],
+        "result": null
+      },
+      "label": "init"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "seek",
+        "wordIndex": 0,
+        "charIndex": 0,
+        "mainIndex": 0,
+        "matches": [],
+        "verdicts": [
+          null,
+          null
+        ],
+        "result": null
+      },
+      "label": "seek"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "miss",
+        "wordIndex": 0,
+        "charIndex": 0,
+        "mainIndex": 7,
+        "matches": [],
+        "verdicts": [
+          false,
+          null
+        ],
+        "result": null
+      },
+      "label": "miss"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "seek",
+        "wordIndex": 1,
+        "charIndex": 0,
+        "mainIndex": 0,
+        "matches": [],
+        "verdicts": [
+          false,
+          null
+        ],
+        "result": null
+      },
+      "label": "seek"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "match",
+        "wordIndex": 1,
+        "charIndex": 0,
+        "mainIndex": 0,
+        "matches": [
+          0
+        ],
+        "verdicts": [
+          false,
+          null
+        ],
+        "result": null
+      },
+      "label": "match"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "seek",
+        "wordIndex": 1,
+        "charIndex": 1,
+        "mainIndex": 1,
+        "matches": [
+          0
+        ],
+        "verdicts": [
+          false,
+          null
+        ],
+        "result": null
+      },
+      "label": "seek"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "match",
+        "wordIndex": 1,
+        "charIndex": 1,
+        "mainIndex": 1,
+        "matches": [
+          0,
+          1
+        ],
+        "verdicts": [
+          false,
+          null
+        ],
+        "result": null
+      },
+      "label": "match"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "seek",
+        "wordIndex": 1,
+        "charIndex": 2,
+        "mainIndex": 2,
+        "matches": [
+          0,
+          1
+        ],
+        "verdicts": [
+          false,
+          null
+        ],
+        "result": null
+      },
+      "label": "seek"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "match",
+        "wordIndex": 1,
+        "charIndex": 2,
+        "mainIndex": 2,
+        "matches": [
+          0,
+          1,
+          2
+        ],
+        "verdicts": [
+          false,
+          null
+        ],
+        "result": null
+      },
+      "label": "match"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "seek",
+        "wordIndex": 1,
+        "charIndex": 3,
+        "mainIndex": 3,
+        "matches": [
+          0,
+          1,
+          2
+        ],
+        "verdicts": [
+          false,
+          null
+        ],
+        "result": null
+      },
+      "label": "seek"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "match",
+        "wordIndex": 1,
+        "charIndex": 3,
+        "mainIndex": 5,
+        "matches": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "verdicts": [
+          false,
+          null
+        ],
+        "result": null
+      },
+      "label": "match"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "seek",
+        "wordIndex": 1,
+        "charIndex": 4,
+        "mainIndex": 6,
+        "matches": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "verdicts": [
+          false,
+          null
+        ],
+        "result": null
+      },
+      "label": "seek"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "match",
+        "wordIndex": 1,
+        "charIndex": 4,
+        "mainIndex": 6,
+        "matches": [
+          0,
+          1,
+          2,
+          5,
+          6
+        ],
+        "verdicts": [
+          false,
+          null
+        ],
+        "result": null
+      },
+      "label": "match"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "joey",
+        "wordIndex": 1,
+        "charIndex": null,
+        "mainIndex": 6,
+        "matches": [
+          0,
+          1,
+          2,
+          5,
+          6
+        ],
+        "verdicts": [
+          false,
+          true
+        ],
+        "result": null
+      },
+      "label": "joey"
+    },
+    {
+      "state": {
+        "mainWord": "blossom",
+        "words": [
+          "flower",
+          "bloom"
+        ],
+        "phase": "done",
+        "wordIndex": null,
+        "charIndex": null,
+        "mainIndex": null,
+        "matches": [],
+        "verdicts": [
+          false,
+          true
+        ],
+        "result": [
+          "bloom"
+        ]
+      },
+      "label": "done"
+    }
+  ]
+}
