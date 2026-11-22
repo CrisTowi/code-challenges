@@ -8,8 +8,6 @@ import styles from "./scene.module.css";
 // ─── helpers (display only) ───────────────────────────────────────────────────
 
 const up = (s: string) => s.toUpperCase();
-const valueFor = (i: number) => ((i % 5) + 1) * 200;
-const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 // ─── audio ────────────────────────────────────────────────────────────────────
@@ -82,7 +80,6 @@ export function FindJoeysScene({ snapshot }: { snapshot: Snapshot<FindJoeysState
   const ch = word !== null && charIndex !== null ? word[charIndex] : null;
   const stepKey = `${phase}-${wordIndex}-${charIndex}-${mainIndex}`;
 
-  const winnings = verdicts.reduce((sum, v, i) => (v ? sum + valueFor(i) : sum), 0);
   const joeyCount = verdicts.filter(Boolean).length;
 
   // ── where Joey stands: on the last tile he landed on (the search for the
@@ -163,7 +160,10 @@ export function FindJoeysScene({ snapshot }: { snapshot: Snapshot<FindJoeysState
           <span className={styles.brand}>FIND·JOEYS</span>
           <div className={styles.purse}>
             <GloveIcon />
-            <span className={styles.purseVal}>{money(winnings)}</span>
+            <span className={styles.purseVal}>
+              {joeyCount}/{words.length}
+            </span>
+            <span className={styles.purseLabel}>joeys</span>
           </div>
         </div>
 
@@ -229,7 +229,7 @@ export function FindJoeysScene({ snapshot }: { snapshot: Snapshot<FindJoeysState
           {word !== null ? (
             <>
               <div className={styles.clueKicker}>
-                {up(mainWord)} for {money(valueFor(wordIndex!))}
+                word {wordIndex! + 1} of {words.length}
               </div>
               <div className={styles.clueWord}>
                 {word.split("").map((c, i) => {
@@ -278,16 +278,18 @@ export function FindJoeysScene({ snapshot }: { snapshot: Snapshot<FindJoeysState
             return (
               <div
                 key={i}
-                className={cx(styles.cell, active && styles.cellActive, v === true && styles.cellJoey, v === false && styles.cellMiss)}
-              >
-                {v === null && !active ? (
-                  <span className={styles.cellValue}>{money(valueFor(i))}</span>
-                ) : (
-                  <>
-                    <span className={styles.cellWord}>{up(w) || "∅"}</span>
-                    <span className={styles.cellTag}>{v === true ? "✓ joey" : v === false ? "✗ no joey" : "in the ring"}</span>
-                  </>
+                className={cx(
+                  styles.cell,
+                  v === null && !active && styles.cellPending,
+                  active && styles.cellActive,
+                  v === true && styles.cellJoey,
+                  v === false && styles.cellMiss,
                 )}
+              >
+                <span className={styles.cellWord}>{up(w) || "∅"}</span>
+                <span className={styles.cellTag}>
+                  {v === true ? "✓ joey" : v === false ? "✗ no joey" : active ? "in the ring" : "waiting"}
+                </span>
               </div>
             );
           })}
