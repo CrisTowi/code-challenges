@@ -1,0 +1,224 @@
+{
+  "snapshots": [
+    {
+      "state": {
+        "input": [
+          "N",
+          "E",
+          "W",
+          "S",
+          "W"
+        ],
+        "phase": "init",
+        "index": null,
+        "stack": [],
+        "keptIdx": [],
+        "cancelled": [],
+        "drive": null
+      },
+      "label": "init"
+    },
+    {
+      "state": {
+        "input": [
+          "N",
+          "E",
+          "W",
+          "S",
+          "W"
+        ],
+        "phase": "push",
+        "index": 0,
+        "stack": [
+          "N"
+        ],
+        "keptIdx": [
+          0
+        ],
+        "cancelled": [],
+        "drive": null
+      },
+      "label": "push"
+    },
+    {
+      "state": {
+        "input": [
+          "N",
+          "E",
+          "W",
+          "S",
+          "W"
+        ],
+        "phase": "push",
+        "index": 1,
+        "stack": [
+          "N",
+          "E"
+        ],
+        "keptIdx": [
+          0,
+          1
+        ],
+        "cancelled": [],
+        "drive": null
+      },
+      "label": "push"
+    },
+    {
+      "state": {
+        "input": [
+          "N",
+          "E",
+          "W",
+          "S",
+          "W"
+        ],
+        "phase": "cancel",
+        "index": 2,
+        "stack": [
+          "N"
+        ],
+        "keptIdx": [
+          0
+        ],
+        "cancelled": [
+          1,
+          2
+        ],
+        "drive": null
+      },
+      "label": "cancel"
+    },
+    {
+      "state": {
+        "input": [
+          "N",
+          "E",
+          "W",
+          "S",
+          "W"
+        ],
+        "phase": "cancel",
+        "index": 3,
+        "stack": [],
+        "keptIdx": [],
+        "cancelled": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "drive": null
+      },
+      "label": "cancel"
+    },
+    {
+      "state": {
+        "input": [
+          "N",
+          "E",
+          "W",
+          "S",
+          "W"
+        ],
+        "phase": "push",
+        "index": 4,
+        "stack": [
+          "W"
+        ],
+        "keptIdx": [
+          4
+        ],
+        "cancelled": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "drive": null
+      },
+      "label": "push"
+    },
+    {
+      "state": {
+        "input": [
+          "N",
+          "E",
+          "W",
+          "S",
+          "W"
+        ],
+        "phase": "route",
+        "index": null,
+        "stack": [
+          "W"
+        ],
+        "keptIdx": [
+          4
+        ],
+        "cancelled": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "drive": null
+      },
+      "label": "route"
+    },
+    {
+      "state": {
+        "input": [
+          "N",
+          "E",
+          "W",
+          "S",
+          "W"
+        ],
+        "phase": "drive",
+        "index": null,
+        "stack": [
+          "W"
+        ],
+        "keptIdx": [
+          4
+        ],
+        "cancelled": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "drive": 0
+      },
+      "label": "drive"
+    },
+    {
+      "state": {
+        "input": [
+          "N",
+          "E",
+          "W",
+          "S",
+          "W"
+        ],
+        "phase": "finish",
+        "index": null,
+        "stack": [
+          "W"
+        ],
+        "keptIdx": [
+          4
+        ],
+        "cancelled": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "drive": null
+      },
+      "label": "finish"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ export const challenge: Challenge<SimplifyRouteInput, SimplifyRouteState> = {
   meta: {
     slug: "simplify-route",
     title: "Simplify Route",
-    description: "TODO: describe this challenge in one sentence.",
+    description: "Cancel out moves that undo each other (N then S, E then W) to find the shortest set of directions to the same destination.",
   },
   customInputs,
   Algorithm: SimplifyRoute,
